@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>អប្បរកាហ្វេ | Abbara Coffee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&family=Moul&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6F4E37;
+            --primary-light: #A67B5B;
+            --accent: #D2B48C;
+            --bg-light: #FDFBF9;
+            --text-dark: #2C1810;
+        }
+
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .khmer-moul {
+            font-family: 'Moul', cursive;
+        }
+
+        .dark {
+            --bg-light: #1A120B;
+            --text-dark: #FDFBF9;
+        }
+
+        .dark body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary-light);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(44, 24, 16, 0.7), rgba(44, 24, 16, 0.7)),
+                url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .price-badge {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="bg-[#FDFBF9]">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/80 dark:bg-[#1A120B]/80 backdrop-blur-md shadow-sm transition-all duration-300"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="index.html" class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-10 h-10 bg-[#6F4E37] rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <span class="khmer-moul text-2xl text-[#6F4E37] dark:text-[#D2B48C]">អប្សរកាហ្វេ</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="nav-link text-[#2C1810] dark:text-gray-200">ទំព័រដើម</a>
+                    <a href="#about" class="nav-link text-[#2C1810] dark:text-gray-200">អំពីយើង</a>
+                    <a href="#services" class="nav-link text-[#2C1810] dark:text-gray-200">សេវាកម្ម</a>
+                    <a href="#portfolio" class="nav-link text-[#2C1810] dark:text-gray-200">ផលិតផល</a>
+                    <a href="#contact" class="nav-link text-[#2C1810] dark:text-gray-200">ទំនាក់ទំនង</a>
+                    <button id="theme-toggle"
+                        class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="theme-toggle-mobile"
+                        class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-600 dark:text-gray-300">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white dark:bg-[#1A120B] px-4 pt-2 pb-6 shadow-lg border-t dark:border-gray-800">
+            <a href="#home" class="block py-3 text-lg border-b dark:border-gray-800">ទំព័រដើម</a>
+            <a href="#about" class="block py-3 text-lg border-b dark:border-gray-800">អំពីយើង</a>
+            <a href="#services" class="block py-3 text-lg border-b dark:border-gray-800">សេវាកម្ម</a>
+            <a href="#portfolio" class="block py-3 text-lg border-b dark:border-gray-800">ផលិតផល</a>
+            <a href="#contact" class="block py-3 text-lg">ទំនាក់ទំនង</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-4xl animate-fade-in">
+            <h1 class="khmer-moul text-4xl md:text-7xl text-white mb-6 leading-tight">
+                រសជាតិពិតនៃកាហ្វេ <br><span class="text-[#D2B48C]">អប្សរកាហ្វេ</span>
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                យើងនាំមកជូនអ្នកនូវគ្រាប់កាហ្វេដែលមានគុណភាពខ្ពស់ ភេសជ្ជះឈ្ងុយឆ្ងាញ់​ សេវាកម្មល្អ ពោពេញដោយស្នាមញញឹម
+                និងបរិយាកាសដ៏កក់ក្តៅ។
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#portfolio"
+                    class="bg-[#6F4E37] hover:bg-[#8B624A] text-white px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-xl">
+                    មើលបញ្ជីភេសជ្ជះ
+                </a>
+                <a href="#contact"
+                    class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105">
+                    ទំនាក់ទំនងយើង
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white dark:bg-[#1A120B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=800"
+                        alt="Coffee" class="rounded-2xl shadow-2xl hover-lift">
+                    <div class="absolute -bottom-6 -right-6 bg-[#6F4E37] p-8 rounded-2xl hidden lg:block">
+                        <p class="text-white khmer-moul text-3xl">២+</p>
+                        <p class="text-gray-200 text-sm">ឆ្នាំនៃបទពិសោធន៍</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="khmer-moul text-3xl md:text-4xl text-[#6F4E37] dark:text-[#D2B48C] mb-6">
+                        ស្វែងយល់ពីហាងយើងខ្ញុំ</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                        អប្សរកាហ្វេ មិនមែនគ្រាន់តែជាហាងលក់កាហ្វេមួយមុខនោះទេ
+                        ប៉ុន្តែយើងខ្ញុំក៏មាននូវមុខមីនុយផ្សេងៗជាច្រើនទៀត រួមទាំងមានភេសជ្ជះគ្រឿងកំប៉ុង​ ការ៉ែមត្រជាក់ៗ មាន
+                        នំឆ្ងាញ់ៗ​គ្រឿងក្មេងលេង​ និងសម្រាប់ការសិក្សារផងដែរ​ តាមតម្រូវការរបស់អតិថិជន។
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-[#6F4E37]"></i>
+                            <span>គ្រាប់កាហ្វេធម្មជាតិ ១០០%</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-[#6F4E37]"></i>
+                            <span>បរិយាកាសស្ងប់ស្ងាត់ និងផាសុកភាព</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-[#6F4E37]"></i>
+                            <span>សេវាកម្មរហ័សទាន់ចិត្ត និងរាក់ទាក់</span>
+                        </li>
+                    </ul>
+                    <button
+                        class="border-2 border-[#6F4E37] text-[#6F4E37] dark:text-[#D2B48C] dark:border-[#D2B48C] px-6 py-3 rounded-xl hover:bg-[#6F4E37] hover:text-white transition-colors font-bold">
+                        រីករាយជាមួយគ្នាជានិច្ច
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-[#FDFBF9] dark:bg-[#140D08]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="khmer-moul text-3xl md:text-4xl text-[#6F4E37] dark:text-[#D2B48C] mb-16">សេវាកម្មរបស់យើង</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="p-10 bg-white dark:bg-[#1A120B] rounded-3xl shadow-sm hover-lift">
+                    <div
+                        class="w-16 h-16 bg-[#FDFBF9] dark:bg-[#2C1810] rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-mug-hot text-3xl text-[#6F4E37]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">កាហ្វេគុណភាពខ្ពស់</h3>
+                    <p class="text-gray-500 dark:text-gray-400">សម្រាំងគ្រាប់កាហ្វេល្អៗពីតំបន់ខ្ពង់រាប(ក្នុងស្រុក)
+                        ដើម្បីផ្តល់ជូននូវរសជាតិដ៏ឈ្ងុយឆ្ងាញ់បំផុត។</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="p-10 bg-white dark:bg-[#1A120B] rounded-3xl shadow-sm hover-lift">
+                    <div
+                        class="w-16 h-16 bg-[#FDFBF9] dark:bg-[#2C1810] rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-wifi text-3xl text-[#6F4E37]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">ហាងយើងខ្ញុំមាន (Free Wifi)</h3>
+                    <p class="text-gray-500 dark:text-gray-400">បរិយាកាសល្អ សាកសមសម្រាប់ការសិក្សា
+                        និងធ្វើការងារជាមួយអ៊ីនធឺណិតល្បឿនលឿន។</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="p-10 bg-white dark:bg-[#1A120B] rounded-3xl shadow-sm hover-lift">
+                    <div
+                        class="w-16 h-16 bg-[#FDFBF9] dark:bg-[#2C1810] rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-truck text-3xl text-[#6F4E37]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">សេវាដឹកជញ្ជូនដោយមិនគិតថ្លៃ</h3>
+                    <p class="text-gray-500 dark:text-gray-400">
+                        ទិញចាប់ពី05កែវឡើងទៅមានទទួលដឹកជញ្ជូនរហ័សទាន់ចិត្តដល់ទីកន្លែងរបស់អ្នក ក្នុងក្រុងកំពង់ឆ្នាំង។</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-white dark:bg-[#1A120B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div class="text-left">
+                    <h2 class="khmer-moul text-3xl md:text-4xl text-[#6F4E37] dark:text-[#D2B48C] mb-4">ភេសជ្ជៈប្រចាំហាង
+                    </h2>
+                    <p class="text-gray-500 max-w-lg">ជ្រើសរើសភេសជ្ជៈដែលអ្នកចូលចិត្តជាមួយតម្លៃពិសេសត្រឹមតែ <span
+                            class="text-[#6F4E37] font-bold">២,៥០០៛</span> ឡើងទៅ</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="filterProduct('all')"
+                        class="bg-[#6F4E37] text-white px-6 py-2 rounded-full text-sm">
+                        ទាំងអស់
+                    </button>
+                    <button onclick="filterProduct('coffee')"
+                        class="bg-[#6F4E37] text-white px-6 py-2 rounded-full text-sm">
+                        កាហ្វេ
+                    </button>
+                    <button onclick="filterProduct('tea')"
+                        class="bg-[#6F4E37] text-white px-6 py-2 rounded-full text-sm">
+                        តែក្រូចឆ្មា
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Item 1 -->
+                <div class="group overflow-hidden rounded-3xl bg-[#FDFBF9] dark:bg-[#2C1810] hover-lift"
+                    data-category="coffee">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="image/tathanhtuan-the-coffee-4651087_1920.jpg" alt="Hot Latte"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 right-4 price-badge">៣,០០០៛</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">ឡាតេក្តៅ (Hot Latte)</h4>
+                        <p class="text-gray-500 text-sm">រសជាតិឈ្ងុយស្រទន់ ជាមួយពពុះទឹកដោះគោដ៏ទន់ល្មើយ។</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group overflow-hidden rounded-3xl bg-[#FDFBF9] dark:bg-[#2C1810] hover-lift"
+                    data-category="coffee">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=80&w=600"
+                            alt="Iced Coffee"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 right-4 price-badge">៣,៥០០៛</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">កាហ្វេទឹកដោះគោទឹកកក</h4>
+                        <p class="text-gray-500 text-sm">កាហ្វេដិតខ្លាំង លាយជាមួយទឹកដោះគោផ្អែមឈ្ងុយឆ្ងាញ់។</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group overflow-hidden rounded-3xl bg-[#FDFBF9] dark:bg-[#2C1810] hover-lift"
+                    data-category="tea">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="image.png" alt="Matcha"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 right-4 price-badge">៤,៥០០៛</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">ម៉ាឆា (Matcha Green Tea)</h4>
+                        <p class="text-gray-500 text-sm">តែបៃតងជប៉ុនសុទ្ធសាធ ជំនួយសុខភាព និងស្រស់ស្រាយ។</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="group overflow-hidden rounded-3xl bg-[#FDFBF9] dark:bg-[#2C1810] hover-lift"
+                    data-category="tea">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="image/image.png" alt="Customer Smiling"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 right-4 price-badge">២,៥០០៛</div>
+
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">តែក្រូចឆ្មាទឹកឃ្មុំ</h4>
+                        <p class="text-gray-500 text-sm">ក្រូចស្រស់ៗច្របាច់ភ្លាមៗ​ ជាមួយទឺកឃ្មុំរស់ជាតិមិនអាចបំភ្លេចបាន។
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-[#FDFBF9] dark:bg-[#140D08]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="khmer-moul text-3xl md:text-4xl text-[#6F4E37] dark:text-[#D2B48C] mb-16">មតិអតិថិជន</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-8 bg-white dark:bg-[#1A120B] rounded-3xl relative">
+                    <i class="fas fa-quote-left text-4xl text-[#D2B48C] absolute -top-4 left-8"></i>
+                    <p class="text-gray-600 dark:text-gray-400 italic mb-6">"កាហ្វេនៅទីនេះមានរសជាតិប្លែក និងឈ្ងុយខ្លាំង។
+                        តម្លៃសមរម្យ អ្នកលក់រួសរាយណាស់។"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full"></div>
+                        <div class="text-left">
+                            <h5 class="font-bold">សុខ ជា</h5>
+                            <p class="text-xs text-gray-500">សិស្សនិស្សិត</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8 bg-white dark:bg-[#1A120B] rounded-3xl relative">
+                    <i class="fas fa-quote-left text-4xl text-[#D2B48C] absolute -top-4 left-8"></i>
+                    <p class="text-gray-600 dark:text-gray-400 italic mb-6">"កន្លែងល្អបំផុតសម្រាប់ធ្វើការងារ។ Wifi លឿន
+                        ហើយស្ងប់ស្ងាត់ល្អណាស់។"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full"></div>
+                        <div class="text-left">
+                            <h5 class="font-bold">ឯម​ ចាន់នៀត</h5>
+                            <p class="text-xs text-gray-500">អ្នកលក់បាយ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8 bg-white dark:bg-[#1A120B] rounded-3xl relative">
+                    <i class="fas fa-quote-left text-4xl text-[#D2B48C] absolute -top-4 left-8"></i>
+                    <p class="text-gray-600 dark:text-gray-400 italic mb-6">"ខ្ញុំចូលចិត្តឡាតេនៅទីនេះបំផុត
+                        តុបតែងបានស្អាត​ មានផាសុកភាព និងអនាម័យខ្លាំង។"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full"></div>
+                        <div class="text-left">
+                            <h5 class="font-bold">លោកគ្រូឈីម</h5>
+                            <p class="text-xs text-gray-500">បុគ្គលិកសាលាឯកជន</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white dark:bg-[#1A120B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="khmer-moul text-3xl md:text-4xl text-[#6F4E37] dark:text-[#D2B48C] mb-8">ទំនាក់ទំនងយើង
+                    </h2>
+                    <p class="text-gray-500 mb-10">លោកអ្នកអាចទំនាក់ទំនងមកកាន់យើងតាមរយៈលេខទូរស័ព្ទ ឬមកកាន់ទីតាំងផ្ទាល់។
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-[#FDFBF9] dark:bg-[#2C1810] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-[#6F4E37]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">លេខទូរស័ព្ទ</h4>
+                                <p class="text-gray-500">068 668 708</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-[#FDFBF9] dark:bg-[#2C1810] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-[#6F4E37]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">ទីតាំង</h4>
+                                <p class="text-gray-500">ភូមិ​ ទី៣ សង្កាត់ ខ្សាម​ ក្រុង កំពង់ឆ្នាំង​ខេត្ត កំពង់ឆ្នាំង
+                                    (មុខផ្សារខ្សាម)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-[#FDFBF9] dark:bg-[#2C1810] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-[#6F4E37]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">ម៉ោងបើកលក់</h4>
+                                <p class="text-gray-500">៦:៣០ ព្រឹក - ៨:៣០ យប់</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#FDFBF9] dark:bg-[#140D08] p-10 rounded-3xl shadow-xl">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">ឈ្មោះ</label>
+                                <input type="text"
+                                    class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#1A120B] border border-gray-200 dark:border-gray-800 focus:ring-2 focus:ring-[#6F4E37] outline-none transition-all"
+                                    placeholder="ឈ្មោះរបស់អ្នក">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">អ៊ីមែល</label>
+                                <input type="email"
+                                    class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#1A120B] border border-gray-200 dark:border-gray-800 focus:ring-2 focus:ring-[#6F4E37] outline-none transition-all"
+                                    placeholder="អ៊ីមែលរបស់អ្នក">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">សាររបស់អ្នក</label>
+                            <textarea rows="4"
+                                class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#1A120B] border border-gray-200 dark:border-gray-800 focus:ring-2 focus:ring-[#6F4E37] outline-none transition-all"
+                                placeholder="តើមានអ្វីឱ្យយើងជួយ?"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-[#6F4E37] text-white py-4 rounded-xl font-bold hover:bg-[#8B624A] transition-all shadow-lg">ផ្ញើសារ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2C1810] text-gray-400 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div
+                            class="w-8 h-8 bg-[#6F4E37] rounded-full flex items-center justify-center text-white text-xs">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <span class="khmer-moul text-xl text-white">អប្សរកាហ្វេ</span>
+                    </div>
+                    <p class="max-w-sm mb-6">យើងផ្តល់ជូននូវបទពិសោធន៍កាហ្វេដ៏ល្អបំផុតក្នុងក្រុងកំពង់ឆ្នាំង ជាមួយគុណភាព
+                        និងទំនុកចិត្ត។</p>
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/share/1B56vT94Mm/?mibextid=wwXIfr"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#6F4E37] hover:text-white transition-all"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://t.me/channetem"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#6F4E37] hover:text-white transition-all"><i
+                                class="fab fa-telegram"></i></a>
+                        <a href="https://www.tiktok.com/@channetem"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#6F4E37] hover:text-white transition-all"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">តំណភ្ជាប់</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="hover:text-white">ទំព័រដើម</a></li>
+                        <li><a href="#about" class="hover:text-white">អំពីយើង</a></li>
+                        <li><a href="#services" class="hover:text-white">សេវាកម្ម</a></li>
+                        <li><a href="#portfolio" class="hover:text-white">ផលិតផល</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">ព័ត៌មានបន្ថែម</h4>
+                    <p class="text-sm">ស្វែងរកកាហ្វេដែលឈ្ងុយឆ្ងាញ់បំផុតជាមួយយើងឥឡូវនេះ។</p>
+                    <div class="mt-4 p-4 border border-white/10 rounded-xl">
+                        <p class="text-white font-bold">តម្លៃចាប់ពីរ ២,៥០០៛​ ឡើងទៅ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>&copy; ២០២៦ អប្បរកាហ្វេ. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#">គោលការណ៍ឯកជនភាព</a>
+                    <a href="#">លក្ខខណ្ឌប្រើប្រាស់</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md', 'h-16');
+                navbar.classList.remove('h-20');
+            } else {
+                navbar.classList.remove('shadow-md', 'h-16');
+                navbar.classList.add('h-20');
+            }
+        });
+
+        // Form submission handling
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Show a custom notification instead of alert
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "កំពុងផ្ញើ...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerText = "ផ្ញើបានសម្រេច!";
+                btn.classList.replace('bg-[#6F4E37]', 'bg-green-600');
+                e.target.reset();
+
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.replace('bg-green-600', 'bg-[#6F4E37]');
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        function filterProduct(category) {
+            let items = document.querySelectorAll('.group');
+
+            items.forEach(item => {
+                let itemCategory = item.getAttribute('data-category');
+
+                if (category === 'all' || itemCategory === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
